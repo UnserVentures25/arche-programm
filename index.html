@@ -131,7 +131,8 @@ const mmss = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 6
 
 // ?ab=<Sekunden> startet sofort an dieser Stelle (nach einem Neuladen mitten in der Runde).
 let start = p.has("ab") ? Date.now() : null, versatz = Number(p.get("ab")) || 0, gezeigt = null;
-const vergangen = () => uhrStart ? Math.min(gesamt, berlin().sek - startSek + versatz)
+const seitStart = () => { const t = berlin().sek - startSek + versatz; return t > gesamt + 600 ? t - 86400 : t; };
+const vergangen = () => uhrStart ? Math.min(gesamt, seitStart())
   : start === null ? 0 : Math.min(gesamt, (Date.now() - start) / 1000 * tempo + versatz);
 
 function zeige(stand, label, teil, aufrufLabel, aufruf, danach) {
